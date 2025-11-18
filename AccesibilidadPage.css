@@ -1,0 +1,226 @@
+.accesibilidad-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.accesibilidad-title {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 4rem;
+  margin-left: -200px;
+}
+
+.accesibilidad-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 17px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #d9d9d9;
+  border-radius: 34px;
+  transition: 0.4s;
+}
+
+.slider:before {
+  content: "";
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+
+.switch input:checked + .slider {
+  background: #0038ff;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 155px;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #000;
+  border-bottom: 2px solid #000;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.arrow.open {
+  transform: rotate(-135deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+  min-width: 155px;
+  z-index: 20;
+}
+
+.dropdown-item {
+  padding: 14px 18px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: #f5f5f5;
+}
+
+html.high-contrast,
+html.high-contrast body {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html.high-contrast a,
+html.high-contrast button,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast .dropdown-toggle,
+html.high-contrast .dropdown-item {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 1px solid #fff !important;
+}
+
+html.high-contrast .dropdown-item:hover,
+html.high-contrast button:hover,
+html.high-contrast .cancel-button:hover {
+  background-color: #222 !important;
+  color: #fff !important;
+}
+
+html.high-contrast .switch .slider {
+  background-color: #fff !important;
+}
+
+html.high-contrast .switch input:checked + .slider:before {
+  background-color: #000 !important;
+}
+
+body.high-contrast .saved-popup {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+.dark {
+  --bg-color: #1e1e1e;
+  --text-color: #eaeaea;
+  --border-color: #444;
+  --accent-color: #00baff;
+  --option-bg: #2a2a2a;
+  --option-hover-bg: #3a3a3a;
+}
+
+.saved-popup {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #f97316; /* orange */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  animation: fadeInOut 2s forwards;
+}
+.center-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.cancel-button {
+  background-color: #f97316; /* orange */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background-color: #ea580c; /* darker orange */
+}
+
+.center-button {
+  padding: 10px 20px;
+  background-color: #6b7280; /* grey */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.center-button:hover {
+  background-color: #4b5563; /* darker grey */
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  15%, 85% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
